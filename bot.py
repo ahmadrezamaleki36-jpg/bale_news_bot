@@ -42,12 +42,8 @@ def save_seen():
 
 seen = load_seen()
 
-def send_news(title, summary, source):
-    message = (
-        f"📰 {title}\n\n"
-        f"{summary}\n\n"
-        f"منبع: {source}"
-    )
+def send_news(title, summary):
+    message = f"📰 {title}\n\n{summary}"
 
     response = requests.post(
         API + "sendMessage",
@@ -60,7 +56,6 @@ def send_news(title, summary, source):
 
     result = response.json()
     print("پاسخ بله:", result, flush=True)
-
     return result.get("ok", False)
 
 def news_loop():
@@ -90,7 +85,7 @@ def news_loop():
                     if news_id in seen:
                         continue
 
-                    if send_news(title, summary, source):
+                    if send_news(title, summary):
                         seen.add(news_id)
                         save_seen()
 
